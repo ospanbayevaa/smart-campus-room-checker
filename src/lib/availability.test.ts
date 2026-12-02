@@ -221,3 +221,25 @@ describe('checkAvailability — AC1–AC6', () => {
     expect(after).toBe(before);
   });
 });
+describe('Issue #2: duration boundaries (0, 120, 121 minutes)', () => {
+  const NOW = 540;
+  it('D0: duration 0 is rejected', () => {
+    const r = checkAvailability(780, 780, NOW, false, []);
+    expect(r.available).toBe(false);
+  });
+  it('D120: exactly 120 minutes is allowed', () => {
+    const r = checkAvailability(780, 900, NOW, false, []);
+    expect(r.available).toBe(true);
+  });
+  it('D121: 121 minutes is rejected with a helpful message', () => {
+    const r = checkAvailability(780, 901, NOW, false, []);
+    expect(r.available).toBe(false);
+    expect(r.reason).toContain('the maximum is 120 minutes');
+    expect(r.reason).toContain('no later than 15:00');
+  });
+    it('D121b: suggestion depends on start time (10:00 -> 12:00)', () => {
+    const r = checkAvailability(600, 721, NOW, false, []);
+    expect(r.available).toBe(false);
+    expect(r.reason).toContain('no later than 12:00');
+  });
+});
