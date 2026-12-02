@@ -237,4 +237,9 @@ describe('Issue #2: duration boundaries (0, 120, 121 minutes)', () => {
     expect(r.reason).toContain('the maximum is 120 minutes');
     expect(r.reason).toContain('no later than 15:00');
   });
+    it('D121b: suggestion depends on start time (10:00 -> 12:00)', () => {
+    const r = checkAvailability(600, 721, NOW, false, []);
+    expect(r.available).toBe(false);
+    expect(r.reason).toContain('no later than 12:00');
+  });
 });
