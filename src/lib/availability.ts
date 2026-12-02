@@ -83,9 +83,8 @@ export function checkAvailability(
 
   // AC2: duration <= 120 minutes (exactly 120 allowed).
   if (end - start > 120) {
-    violations.push(`Duration is ${end - start} min — the maximum is 120 minutes.`);
+        violations.push(`Duration is ${end - start} min — the maximum is 120 minutes. Choose an end time no later than ${minutesToHHMM(Math.min(start + 120, 1440))}.`);
   }
-
   // AC4: reject overlap with any booking; touching at an endpoint is NOT overlap.
   if (violations.length === 0) {
     const overlaps = findOverlaps(start, end, bookings);
